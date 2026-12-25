@@ -5,5 +5,24 @@
     "tagline": "Apps, straight from the source."
   },
   "updatedAt": "2026-12-25",
-  "apps": []
+  "apps": [
+    {
+      "id": "mobile-legends-2023",
+      "name": "Mobile Legends 2023",
+      "packageName": "com.ruingl.rei23",
+      "versionName": "1.7.82.8551",
+      "versionCode": 17828551,
+      "category": "Games",
+      "description": "The APK identifies itself as ReiLM: 2023 (package com.ruingl.rei23), version 1.7.82.8551, arm64-v8a. Shared as-is from the archive.",
+      "releaseNotes": "Archive build 1.7.82.8551. Shared as-is.",
+      "apkUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/com.ruingl.rei23-v1.7.82.8551/Mobile-Legends-2023-1.7.82.8551.apk",
+      "apkSize": 157448305,
+      "apkSha256": "137ed8444738265c5fd883987fc1a175317f75936dd3f453b8d51837ab675579",
+      "signerSha256": "fb5bf023ca54d0a16ac92e30bcd6936275c2d4bee4200c7615ffd9db6bf3f7d6",
+      "minSdk": 17,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": true
+    }
+  ]
 }
