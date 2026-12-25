@@ -187,6 +187,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "mlbb-source-fix-aim",
+      "kind": "file",
+      "name": "MLBB Source Fix Aim",
+      "category": "Sources",
+      "description": "MLBB Source Fix Aim — Android mod-menu source archive (Java and C++ project). Shared as-is for developers.",
+      "fileName": "MLBB-Source-Fix-Aim-1-.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/mlbb-source-fix-aim-file/MLBB-Source-Fix-Aim-1-.zip",
+      "fileSize": 1527806,
+      "fileSha256": "5b4296849dc1bdd5dca531ba83cdf2bc3ef6829a394c9b091545b2633f19cf47",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
