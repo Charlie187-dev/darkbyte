@@ -262,6 +262,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "kernel-based-esp",
+      "kind": "file",
+      "name": "Kernel-based ESP",
+      "category": "Sources",
+      "description": "Kernel-based ESP — kernel/ESP source archive (C/C++ and shell scripts, includes a how-to-use note). Shared as-is for developers.",
+      "fileName": "kernal-based-Esp.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/kernel-based-esp-file/kernal-based-Esp.zip",
+      "fileSize": 4130228,
+      "fileSha256": "0f76d7271446de22c667a80628125bb7bbf87a66fd4d295fff8c47769fa28bb4",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
