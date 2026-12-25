@@ -19,13 +19,17 @@ A static, mobile-first APK and file storefront that runs entirely on GitHub Page
 | --- | --- |
 | `index.html` | Storefront shell, app dialog, install guide |
 | `assets/style.css` | All styling (self-contained, no external fonts) |
-| `assets/app.js` | Catalog fetch/cache, search, filters, hash routing, details, copy checksum |
+| `assets/app.js` | Catalog fetch/cache, search, filters, hash routing, details, copy checksum, visit counter |
 | `assets/logo.svg` | Store logo / favicon |
 | `catalog.json` | The live catalog the site reads (APK entries and `kind: "file"` entries) |
 | `scripts/publish.py` | APK publisher (release upload + catalog update + git commit) |
 | `scripts/publish_extra.py` | Publisher for non-APK files (`.sh`, `.zip`, docs, etc.) |
 | `icons/`, `screenshots/` | Images copied here by the publisher |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
+
+## Visit counter
+
+The hero shows a **visits** pill backed by the free [Abacus](https://abacus.jasoncameron.dev) public counter (`charlie187-dev/darkbyte`): one visit is counted per browser session (new session → `/hit`, same-session reloads → `/get`). The last successful count is cached in `localStorage`, so if the counter can't be reached the pill shows the saved number in a muted style (or stays hidden if there is no cache yet). Nothing else is tracked.
 
 ## Preview locally
 

@@ -6,6 +6,10 @@
   const REPO_URL = `https://github.com/${REPO}`;
   const CATALOG_URL = 'catalog.json';
   const CACHE_KEY = 'darkbyte.catalog.v1';
+  const VISIT_COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/charlie187-dev/darkbyte';
+  const VISIT_READER_URL = 'https://abacus.jasoncameron.dev/get/charlie187-dev/darkbyte';
+  const VISIT_CACHE_KEY = 'darkbyte.visits.v1';
+  const VISIT_SESSION_KEY = 'darkbyte.visits.counted';
 
   const ANDROID_VERSIONS = {
     17: 'Android 4.2',
@@ -63,6 +67,8 @@
   let currentAppId = null;
   let toastTimer = 0;
   let downloadResetTimer = 0;
+  let visitCount = null;
+  let visitOffline = false;
 
   const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
@@ -117,6 +123,77 @@
     const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00:00` : raw);
     if (Number.isNaN(date.getTime())) return '';
     return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
+  }
+
+  /* ---------- Visit counter (Abacus, public static-site counter) ---------- */
+
+  function formatVisitCount(value) {
+    const count = Number(value);
+    if (!Number.isFinite(count) || count < 0) return '';
+    return Math.floor(count).toLocaleString('en-US');
+  }
+
+  function visitPillHtml() {
+    if (visitCount == null) return '';
+    const label = visitCount === 1 ? 'visit' : 'visits';
+    const title = visitOffline ? 'Last saved visit count — the counter is unreachable right now.' : 'Total visits to the DarkByte store.';
+    return `<span class="hero-pill hero-pill-visits" id="visit-pill"${visitOffline ? ' data-offline="true"' : ''} title="${esc(title)}"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><strong>${esc(formatVisitCount(visitCount))}</strong> ${label}</span>`;
+  }
+
+  function updateVisitPill() {
+    if (el.heroMeta.hidden) return;
+    const existing = $('visit-pill');
+    if (existing) {
+      existing.outerHTML = visitPillHtml();
+    } else if (visitCount != null) {
+      el.heroMeta.insertAdjacentHTML('beforeend', visitPillHtml());
+    }
+  }
+
+  function readCachedVisits() {
+    try {
+      const raw = localStorage.getItem(VISIT_CACHE_KEY);
+      if (raw == null) return null;
+      const count = Number(raw);
+      return Number.isFinite(count) && count >= 0 ? Math.floor(count) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadVisits() {
+    let counted = false;
+    try {
+      counted = sessionStorage.getItem(VISIT_SESSION_KEY) === '1';
+    } catch {
+      /* storage may be unavailable; treat as a new visit */
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const res = await fetch(counted ? VISIT_READER_URL : VISIT_COUNTER_URL, { cache: 'no-store', signal: controller.signal });
+      if (!res.ok) throw new Error(`Visit counter failed (HTTP ${res.status})`);
+      const data = await res.json();
+      const count = Number(data && data.value);
+      if (!Number.isFinite(count) || count < 0) throw new Error('Visit counter returned an invalid count');
+      visitCount = Math.floor(count);
+      visitOffline = false;
+      try {
+        localStorage.setItem(VISIT_CACHE_KEY, String(visitCount));
+        sessionStorage.setItem(VISIT_SESSION_KEY, '1');
+      } catch {
+        /* the pill still shows the fresh count */
+      }
+    } catch {
+      const cached = readCachedVisits();
+      if (cached != null) {
+        visitCount = cached;
+        visitOffline = true;
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+    updateVisitPill();
   }
 
   function androidShort(minSdk) {
@@ -261,6 +338,7 @@
     const updated = formatDate(catalog.updatedAt);
     if (updated) pills.push(`<span class="hero-pill">Updated ${esc(updated)}</span>`);
     pills.push('<span class="hero-pill">No account needed</span>');
+    pills.push(visitPillHtml());
     el.heroMeta.innerHTML = pills.join('');
     el.heroMeta.hidden = false;
   }
@@ -799,6 +877,7 @@
   function init() {
     bindEvents();
     loadCatalog();
+    loadVisits();
   }
 
   if (document.readyState === 'loading') {

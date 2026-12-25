@@ -461,6 +461,23 @@ main,
   font-weight: 700;
 }
 
+.hero-pill-visits {
+  border-color: rgba(99, 245, 196, 0.22);
+  background: rgba(99, 245, 196, 0.07);
+  color: #a9f7e0;
+}
+
+.hero-pill-visits .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.hero-pill-visits[data-offline="true"] {
+  border-color: var(--line);
+  background: rgba(15, 19, 25, 0.6);
+  color: var(--muted);
+}
+
 /* ---------- Store section ---------- */
 
 .store-section {
