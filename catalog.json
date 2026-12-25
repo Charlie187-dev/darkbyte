@@ -23,6 +23,25 @@
       "publishedAt": "2026-12-25",
       "updatedAt": "2026-12-25",
       "featured": true
+    },
+    {
+      "id": "blood-strike-loader-v15",
+      "name": "Blood Strike - LOADER v15",
+      "packageName": "com.dualspace.multispace.androidx",
+      "versionName": "1.0.6",
+      "versionCode": 6,
+      "category": "Tools",
+      "description": "Patched loader build shared as-is. Its APK signature does not verify (missing META-INF/MANIFEST.MF), so Android may refuse to install it.",
+      "releaseNotes": "Patched loader build. Shared as-is; APK signature does not verify.",
+      "iconUrl": "icons/blood-strike-loader-v15.png",
+      "apkUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/com.dualspace.multispace.androidx-v1.0.6/Blood-Strike-LOADER-v15-1.0.6.apk",
+      "apkSize": 25210150,
+      "apkSha256": "bf49ff5a56331661d1f1b96aeef299c7ec520ac4ddd8b67fbe73e8fd0e34fc3c",
+      "signatureStatus": "unsigned",
+      "minSdk": 21,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false
     }
   ]
 }
