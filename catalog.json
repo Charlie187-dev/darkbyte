@@ -42,6 +42,25 @@
       "publishedAt": "2026-12-25",
       "updatedAt": "2026-12-25",
       "featured": false
+    },
+    {
+      "id": "neverlose-4-2-0-cracked",
+      "name": "NeverLose 4.2.0 Cracked",
+      "developer": "@crayex",
+      "packageName": "com.powersoft",
+      "versionName": "4.2.0",
+      "versionCode": 508,
+      "category": "Tools",
+      "description": "NeverLose 4.2.0 build cracked by @crayex (package com.powersoft, version 4.2.0, versionCode 508). Shared as-is.",
+      "releaseNotes": "Cracked build by @crayex. Shared as-is.",
+      "apkUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/com.powersoft-v4.2.0/NeverLose-4.2.0-Cracked-4.2.0.apk",
+      "apkSize": 30613634,
+      "apkSha256": "c5cfb3c7be19047c6f76017a4c26a0db83e42c0997e0b9cac267f41a6517dedd",
+      "signerSha256": "c21b2e4b0749746a3b69e89443d66bf4bac916affd4899ca6b4cf1ca9578669c",
+      "minSdk": 24,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false
     }
   ]
 }
