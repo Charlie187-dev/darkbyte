@@ -217,6 +217,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "imgui-cpp",
+      "kind": "file",
+      "name": "ImGui C++",
+      "category": "Sources",
+      "description": "ImGui C++ — Android/NDK C++ source archive. Shared as-is for developers.",
+      "fileName": "Imgui-c-.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/imgui-cpp-file/Imgui-c-.zip",
+      "fileSize": 6853762,
+      "fileSha256": "bf8b32db6d41e176b0be5608ceefcfa675e17221983f60a0a03bb70a353eb26a",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
