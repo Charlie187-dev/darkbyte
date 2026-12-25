@@ -232,6 +232,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "com-grand-napal",
+      "kind": "file",
+      "name": "com.Grand.Napal",
+      "category": "Sources",
+      "description": "com.Grand.Napal — source archive (C++ headers and config files). Shared as-is for developers.",
+      "fileName": "com.Grand.Napal.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/com-grand-napal-file/com.Grand.Napal.zip",
+      "fileSize": 1881680,
+      "fileSha256": "c32e4af0009bee5fcbf4c8c78510eb9b46fe256609e013529d35898f97e39cc8",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
