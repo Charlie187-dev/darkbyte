@@ -61,6 +61,21 @@
       "publishedAt": "2026-12-25",
       "updatedAt": "2026-12-25",
       "featured": false
+    },
+    {
+      "id": "meliora-chess-1-0-nolic",
+      "kind": "file",
+      "name": "Meliora Chess 1.0 NoLic",
+      "category": "Files",
+      "description": "Meliora-Chess-1.0-nolic.sh — a 64-bit ARM64 ELF shared object with a .sh extension, not an installable APK. Shared as-is from the archive for use with the tool that expects it.",
+      "fileName": "Meliora-Chess-1.0-nolic.sh",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/meliora-chess-1-0-nolic-file/Meliora-Chess-1.0-nolic.sh",
+      "fileSize": 2124296,
+      "fileSha256": "df467cf0b62d62f837fe7606cb027ea7f5e3472930a352276817c523c0bc81ab",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Added to DarkByte Files."
     }
   ]
 }
