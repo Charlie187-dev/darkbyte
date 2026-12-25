@@ -142,6 +142,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "esp-project-new-ui",
+      "kind": "file",
+      "name": "ESP Project New UI",
+      "category": "Sources",
+      "description": "ESP Project New UI — source archive (Android/NDK C++ project with UI code). Shared as-is for developers.",
+      "fileName": "ESP-PROJECT-NEW-UI.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/esp-project-new-ui-file/ESP-PROJECT-NEW-UI.zip",
+      "fileSize": 20682841,
+      "fileSha256": "0045051df4caa35391666a7a06a7887272bef19ec8d3055a83e1c0e73215fe0f",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
