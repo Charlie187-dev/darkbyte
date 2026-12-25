@@ -157,6 +157,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "imgui-mlbb-internal-v1-0-2",
+      "kind": "file",
+      "name": "ImGui MLBB Internal V1.0.2",
+      "category": "Sources",
+      "description": "ImGui MLBB Internal V1.0.2 — Android/NDK C++ source archive. Shared as-is for developers.",
+      "fileName": "IMGUI-MLBB-INTERNAL-V1.0.2.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/imgui-mlbb-internal-v1-0-2-file/IMGUI-MLBB-INTERNAL-V1.0.2.zip",
+      "fileSize": 20042196,
+      "fileSha256": "05410493470fe31ca876b458aacb1dc95fcb8e6af7ddae1445f6cfca99a0908b",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
