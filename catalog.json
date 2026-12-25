@@ -127,6 +127,21 @@
       "publishedAt": "2026-12-25",
       "updatedAt": "2026-12-25",
       "featured": false
+    },
+    {
+      "id": "call-off-duty-src-imgui",
+      "kind": "file",
+      "name": "Call off Duty Src ImGui",
+      "category": "Sources",
+      "description": "Call off Duty Src ImGui — source archive (Android/Java and native C++ project files). Shared as-is for developers.",
+      "fileName": "Call-off-Duty-Src-Imgui.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/call-off-duty-src-imgui-file/Call-off-Duty-Src-Imgui.zip",
+      "fileSize": 16365826,
+      "fileSha256": "740cd156c9bb84cdd2e535a5b7207180ac14b8a09c9b90bbab2c1baa1f2bb637",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
