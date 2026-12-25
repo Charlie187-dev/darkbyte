@@ -172,6 +172,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "jay-v36",
+      "kind": "file",
+      "name": "JAY V36",
+      "category": "Sources",
+      "description": "JAY V36 — source archive (C/C++ headers and project files). Shared as-is for developers.",
+      "fileName": "JAY-V36.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/jay-v36-file/JAY-V36.zip",
+      "fileSize": 9958546,
+      "fileSha256": "8714e95a85760402e511918931acdb905cdab933cbf56fc33c65890892f0477e",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
