@@ -91,6 +91,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Added to DarkByte Files."
+    },
+    {
+      "id": "meliora-mlbb-1-4-1-nologin",
+      "kind": "file",
+      "name": "Meliora MLBB 1.4.1 NoLogin",
+      "category": "Files",
+      "description": "Meliora-MLBB-1.4.1_NoLogin.sh — a 64-bit ARM64 ELF shared object (NDK r28c) with a .sh extension, not an installable APK. Shared as-is from the archive for use with the tool that expects it.",
+      "fileName": "Meliora-MLBB-1.4.1_NoLogin.sh",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/meliora-mlbb-1-4-1-nologin-file/Meliora-MLBB-1.4.1_NoLogin.sh",
+      "fileSize": 4426296,
+      "fileSha256": "557a040c82399ed83e6db95639bde661fa309702682d3b08c5ee4c5bfd8f7fa4",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Added to DarkByte Files."
     }
   ]
 }
