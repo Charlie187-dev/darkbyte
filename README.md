@@ -52,6 +52,7 @@ python3 scripts/publish.py /path/to/MyApp.apk --dry-run \
 python3 scripts/publish.py /path/to/MyApp.apk \
   --category Tools \
   --description "What the app does." \
+  --key "YOURKEY" \
   --release-notes "First release." \
   --icon /path/to/icon.png \
   --screenshot /path/to/shot1.png \
@@ -65,7 +66,7 @@ What the script does:
 - Uploads the APK to a GitHub Release tagged `<package>-v<versionName>` (override with `--tag`).
 - Copies icon/screenshots into the repo, updates `catalog.json`, commits only those files and pushes.
 
-For a new app you must supply `--category` and `--description` (or `--description-file`). For updates, run the same command with the new APK; existing `description`, `category`, `developer`, `iconUrl`, `screenshots` and `featured` are kept unless you pass them again. `releaseNotes` defaults to `Version <version>` when omitted, and `publishedAt` stays on the original publish date.
+For a new app you must supply `--category` and `--description` (or `--description-file`). For updates, run the same command with the new APK; existing `description`, `category`, `developer`, `key`, `iconUrl`, `screenshots` and `featured` are kept unless you pass them again. `releaseNotes` defaults to `Version <version>` when omitted, and `publishedAt` stays on the original publish date. Pass `--key "CODE"` to show an access key in a highlighted copyable box on the app's detail page (pass `--key ""` to remove it).
 
 Guardrails:
 
@@ -88,7 +89,7 @@ python3 scripts/publish_extra.py /path/to/tool.sh \
   --release-notes "First upload."   # optional
 ```
 
-It uploads the file with its original filename to a release tagged `<id>-file`, then adds a `kind: "file"` entry to `catalog.json` (`fileName`, `fileUrl`, `fileSize`, `fileSha256` instead of APK fields). The storefront gives it a **FILE** detail view with a "Download file" button and explains that it is not an installable APK. Supports `--icon`, `--featured`/`--no-featured`, `--dry-run`, `--no-push`, and `--id` the same way as the APK publisher. Re-running it on a file with the same filename updates the existing entry.
+It uploads the file with its original filename to a release tagged `<id>-file`, then adds a `kind: "file"` entry to `catalog.json` (`fileName`, `fileUrl`, `fileSize`, `fileSha256` instead of APK fields). The storefront gives it a **FILE** detail view with a "Download file" button and explains that it is not an installable APK. Supports `--key`, `--icon`, `--featured`/`--no-featured`, `--dry-run`, `--no-push`, and `--id` the same way as the APK publisher. Re-running it on a file with the same filename updates the existing entry.
 
 ## Manual publish (alternative)
 
@@ -134,6 +135,7 @@ It uploads the file with its original filename to a release tagged `<id>-file`, 
 - `iconUrl` and `screenshots` accept repository-relative paths or `https://` URLs.
 - `apkUrl` must be `https://` (GitHub Release asset links work).
 - `"signatureStatus": "unsigned"` makes the site warn that Android may refuse to install the APK.
+- `"key": "CODE"` (optional, any entry) shows a highlighted **Key** box with a copy button on the detail page.
 - Set `featured: true` on one app to show the spotlight card above the grid.
 - Non-APK entries use `kind: "file"` plus `fileName`, `fileUrl`, `fileSize`, and `fileSha256` (no package/version/minSdk needed; `scripts/publish_extra.py` writes these automatically).
 

@@ -439,6 +439,7 @@
       isUnsigned(app) ? '<span class="tag tag-warn">Unsigned</span>' : '',
     ].join('');
     const releaseNotes = text(app.releaseNotes);
+    const licenseKey = text(app.key) || text(app.licenseKey);
     const sha = checksumOf(app);
     const subPath = fileEntry ? text(app.fileName) : text(app.packageName);
     const metaBlocks = fileEntry
@@ -494,6 +495,20 @@
       <div class="detail-meta">
         ${metaBlocks}
       </div>
+
+      ${licenseKey ? `
+      <section class="detail-section key-section">
+        <h3>Key</h3>
+        <div class="checksum-row key-row">
+          <code class="key-value">${esc(licenseKey)}</code>
+          <button class="copy-btn" type="button" data-copy="${esc(licenseKey)}" data-copy-kind="key" aria-label="Copy key">
+            <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+        <p class="key-hint">Enter this key in the app when it asks for one.</p>
+      </section>` : ''}
 
       <section class="detail-section">
         <h3>${fileEntry ? 'About this file' : 'About this app'}</h3>
@@ -723,7 +738,12 @@
       button.classList.toggle('copied', ok);
       const label = button.querySelector('.copy-label');
       if (label) label.textContent = ok ? 'Copied' : 'Failed';
-      showToast(ok ? 'SHA-256 copied to clipboard.' : 'Copy failed — select the hash manually.');
+      const isKey = button.dataset.copyKind === 'key';
+      showToast(
+        ok
+          ? isKey ? 'Key copied to clipboard.' : 'SHA-256 copied to clipboard.'
+          : isKey ? 'Copy failed — select the key manually.' : 'Copy failed — select the hash manually.'
+      );
       window.setTimeout(() => {
         if (!button.isConnected) return;
         button.classList.remove('copied');

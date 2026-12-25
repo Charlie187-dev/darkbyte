@@ -43,7 +43,7 @@ DEFAULT_REPO = "Charlie187-dev/darkbyte"
 ALLOWED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
 ORDERED_KEYS = [
     "id", "name", "developer", "packageName", "versionName", "versionCode",
-    "category", "description", "releaseNotes", "iconUrl", "screenshots",
+    "category", "description", "key", "releaseNotes", "iconUrl", "screenshots",
     "apkUrl", "apkSize", "apkSha256", "signerSha256", "signatureStatus", "minSdk",
     "publishedAt", "updatedAt", "featured",
 ]
@@ -262,6 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--description", help="Store description (required for a new app).")
     parser.add_argument("--description-file", type=Path, help="Read the description from a UTF-8 text file.")
     parser.add_argument("--release-notes", help="What's new in this version (also used as GitHub release notes).")
+    parser.add_argument("--key", help="Access/key code shown in a highlighted box on the app's detail page (omit to leave unchanged; pass \"\" to remove).")
     parser.add_argument("--icon", type=Path, help="Icon image to copy into icons/.")
     parser.add_argument("--screenshot", type=Path, action="append", help="Screenshot to copy into screenshots/ (repeatable).")
     parser.add_argument("--featured", action=argparse.BooleanOptionalAction, default=None, help="Feature the app on the storefront.")
@@ -434,6 +435,12 @@ def main(argv: list[str] | None = None) -> int:
     ):
         if value not in (None, ""):
             entry[key] = value
+    if args.key is not None:
+        access_key = args.key.strip()
+        if access_key:
+            entry["key"] = access_key
+        else:
+            entry.pop("key", None)
     if signer:
         entry["signerSha256"] = signer
         entry.pop("signatureStatus", None)

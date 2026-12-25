@@ -38,7 +38,7 @@ from publish import (
 )
 
 FILE_KEYS = [
-    "id", "kind", "name", "developer", "category", "description",
+    "id", "kind", "name", "developer", "category", "description", "key",
     "fileName", "fileUrl", "fileSize", "fileSha256", "iconUrl",
     "publishedAt", "updatedAt", "featured",
 ]
@@ -57,6 +57,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--description", help="Store description (required for a new file).")
     parser.add_argument("--description-file", type=Path, help="Read the description from a UTF-8 text file.")
     parser.add_argument("--release-notes", help="Release notes shown on GitHub (and on the site if set).")
+    parser.add_argument("--key", help="Access/key code shown in a highlighted box on the item's detail page (omit to leave unchanged; pass \"\" to remove).")
     parser.add_argument("--icon", type=Path, help="Icon image to copy into icons/.")
     parser.add_argument("--featured", action=argparse.BooleanOptionalAction, default=None, help="Feature the file on the storefront.")
     parser.add_argument("--repo", default=DEFAULT_REPO, help=f"GitHub repo in owner/name form (default: {DEFAULT_REPO}).")
@@ -149,6 +150,12 @@ def main(argv: list[str] | None = None) -> int:
             entry[key] = value
         elif key == "developer":
             entry.pop(key, None)
+    if args.key is not None:
+        access_key = args.key.strip()
+        if access_key:
+            entry["key"] = access_key
+        else:
+            entry.pop("key", None)
     ordered = {key: entry[key] for key in FILE_KEYS if key in entry}
     ordered.update({key: value for key, value in entry.items() if key not in ordered})
 
