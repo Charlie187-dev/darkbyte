@@ -247,6 +247,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "jni",
+      "kind": "file",
+      "name": "jni",
+      "category": "Sources",
+      "description": "jni — large Android/NDK JNI source archive (C++ headers, libraries and example projects). Shared as-is for developers.",
+      "fileName": "jni.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/jni-file/jni.zip",
+      "fileSize": 37523315,
+      "fileSha256": "2613ab68a85130be102521540d23606fa144b2d9c88dfe4b0b3629ba0f058392",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
