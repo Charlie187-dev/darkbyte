@@ -76,6 +76,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Added to DarkByte Files."
+    },
+    {
+      "id": "xshoter-tech-mcgg-patched",
+      "kind": "file",
+      "name": "Xshoter Tech MCGG Patched",
+      "category": "Files",
+      "description": "XshoterTechMCGG_patched.sh — a 64-bit ARM64 ELF shared object with a .sh extension, not an installable APK. Shared as-is from the archive for use with the tool that expects it.",
+      "fileName": "XshoterTechMCGG_patched.sh",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/xshoter-tech-mcgg-patched-file/XshoterTechMCGG_patched.sh",
+      "fileSize": 5098976,
+      "fileSha256": "a27b9b80367e0b14a998916aa76550fd07164c78f81356efd29480efe6eedf4e",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Added to DarkByte Files."
     }
   ]
 }
