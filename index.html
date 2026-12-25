@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="DarkByte — a hand-picked shelf of Android APKs. Browse, download, and sideload straight from the source.">
+  <meta name="theme-color" content="#07090c">
+  <meta property="og:title" content="DarkByte — APK Store">
+  <meta property="og:description" content="Apps, straight from the source. Browse and download sideload-ready APKs.">
+  <meta property="og:type" content="website">
+  <title>DarkByte — APK Store</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="DarkByte home">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">DARK<span>BYTE</span></span>
+          <span class="brand-sub">APK store</span>
+        </span>
+      </a>
+
+      <div class="search-box" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Search apps, packages…" aria-label="Search apps" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" id="open-guide" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Install guide</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Sideload-ready APKs</p>
+      <h1>Apps, straight<br><span class="grad">from the source.</span></h1>
+      <p class="hero-copy">DarkByte is a hand-picked shelf of Android apps. Browse, download the APK, and install — no account, no gatekeeping.</p>
+      <div class="hero-meta" id="hero-meta" hidden></div>
+    </section>
+
+    <section class="container store-section" aria-labelledby="apps-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shelf</p>
+          <h2 id="apps-title">All apps</h2>
+        </div>
+        <span class="count-pill" id="app-count" hidden></span>
+      </div>
+
+      <div class="banner" id="offline-banner" role="status" hidden></div>
+      <div id="featured"></div>
+
+      <div class="filters" id="filters" hidden>
+        <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <div id="apps-root" aria-live="polite">
+        <div class="app-grid" aria-hidden="true">
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <span>© <span id="year">2026</span> DarkByte</span>
+      </div>
+      <div class="footer-links">
+        <span>APKs are served from GitHub Releases.</span>
+        <a id="repo-link" href="https://github.com/Charlie187-dev/darkbyte" target="_blank" rel="noopener noreferrer">Source <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="detail-name">
+    <div class="dialog-shell">
+      <button class="icon-btn dialog-close" id="detail-close" type="button" aria-label="Close app details">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="dialog-scroll" id="detail-scroll"></div>
+      <div class="dialog-actions">
+        <div class="dl-info">
+          <span class="dl-label">APK</span>
+          <span class="dl-value" id="detail-size">—</span>
+        </div>
+        <a class="btn btn-primary" id="detail-download" href="#">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download APK</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="guide-dialog" class="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-shell">
+      <button class="icon-btn dialog-close" id="guide-close" type="button" aria-label="Close install guide">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="guide-body">
+        <p class="eyebrow">Sideloading 101</p>
+        <h2 id="guide-title">Install an APK from DarkByte</h2>
+        <ol class="guide-steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h3>Open DarkByte in Chrome</h3>
+              <p>In-app browsers (Facebook, Messenger, TikTok) sometimes block APK downloads. Tap the menu and choose “Open in Chrome” if you're stuck.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h3>Tap “Download APK”</h3>
+              <p>Wait for the file to finish downloading. Chrome may warn that the file could be harmful — pick “Download anyway” for apps you trust.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h3>Open the downloaded file</h3>
+              <p>Tap the download notification, or open Files → Downloads and tap the APK.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <h3>Allow installs from Chrome</h3>
+              <p>If Android blocks the install, tap <strong>Settings</strong>, enable <strong>Allow from this source</strong> for Chrome, then go back. The path is usually Apps → Special app access → Install unknown apps.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">5</span>
+            <div>
+              <h3>Tap Install</h3>
+              <p>Confirm the install. When a newer version drops, download it from DarkByte and install it over the old one — your app data stays, as long as it's signed with the same key.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="note">Only install APKs you trust. DarkByte shows the SHA-256 checksum on every app page so you can verify the file.</div>
+        <button class="btn btn-primary guide-ok" id="guide-ok" type="button">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">DarkByte needs JavaScript to load the app catalog. Enable it and reload the page.</div>
+  </noscript>
+</body>
+</html>
