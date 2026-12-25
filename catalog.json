@@ -202,6 +202,21 @@
       "updatedAt": "2026-12-25",
       "featured": false,
       "releaseNotes": "Source archive shared as-is."
+    },
+    {
+      "id": "mlbb-external-main",
+      "kind": "file",
+      "name": "MLBB External Main",
+      "category": "Sources",
+      "description": "MLBB External Main — Android/NDK external source archive (C++ headers and project files). Shared as-is for developers.",
+      "fileName": "MLbb-external-main.zip",
+      "fileUrl": "https://github.com/Charlie187-dev/darkbyte/releases/download/mlbb-external-main-file/MLbb-external-main.zip",
+      "fileSize": 26716330,
+      "fileSha256": "560e0fa3b5a9de61906775062dc9c6708e657ed10b37d479b35563a098b1e7fe",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "releaseNotes": "Source archive shared as-is."
     }
   ]
 }
