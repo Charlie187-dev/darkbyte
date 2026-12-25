@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="DarkByte — a hand-picked shelf of Android APKs. Browse, download, and sideload straight from the source.">
+  <meta name="description" content="DarkByte — a hand-picked shelf of Android APKs and files. Browse, download, and sideload straight from the source.">
   <meta name="theme-color" content="#07090c">
-  <meta property="og:title" content="DarkByte — APK Store">
-  <meta property="og:description" content="Apps, straight from the source. Browse and download sideload-ready APKs.">
+  <meta property="og:title" content="DarkByte — APK &amp; File Store">
+  <meta property="og:description" content="Apps, files and tools — straight from the source. Browse and download ready-to-use APKs and files.">
   <meta property="og:type" content="website">
   <title>DarkByte — APK Store</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
 
       <div class="search-box" role="search">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="search-input" type="search" placeholder="Search apps, packages…" aria-label="Search apps" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <input id="search-input" type="search" placeholder="Search apps, files, packages…" aria-label="Search items" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
 
@@ -51,9 +51,9 @@
 
   <main id="top">
     <section class="hero container">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Sideload-ready APKs</p>
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Sideload-ready downloads</p>
       <h1>Apps, straight<br><span class="grad">from the source.</span></h1>
-      <p class="hero-copy">DarkByte is a hand-picked shelf of Android apps. Browse, download the APK, and install — no account, no gatekeeping.</p>
+      <p class="hero-copy">DarkByte is a hand-picked shelf of Android APKs and files. Browse, download, and install — no account, no gatekeeping.</p>
       <div class="hero-meta" id="hero-meta" hidden></div>
     </section>
 
@@ -61,7 +61,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Shelf</p>
-          <h2 id="apps-title">All apps</h2>
+          <h2 id="apps-title">All items</h2>
         </div>
         <span class="count-pill" id="app-count" hidden></span>
       </div>
@@ -107,7 +107,7 @@
       <div class="dialog-scroll" id="detail-scroll"></div>
       <div class="dialog-actions">
         <div class="dl-info">
-          <span class="dl-label">APK</span>
+          <span class="dl-label" id="detail-kind">APK</span>
           <span class="dl-value" id="detail-size">—</span>
         </div>
         <a class="btn btn-primary" id="detail-download" href="#">

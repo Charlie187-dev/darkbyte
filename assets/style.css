@@ -689,6 +689,12 @@ main,
   white-space: nowrap;
 }
 
+.tag-warn {
+  border-color: rgba(255, 190, 92, 0.32);
+  background: rgba(255, 190, 92, 0.1);
+  color: #ffd79a;
+}
+
 /* ---------- App grid & cards ---------- */
 
 .app-grid {
@@ -1091,13 +1097,21 @@ dialog::backdrop {
 
 .detail-meta {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 8px;
   margin: 20px 0 2px;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: rgba(15, 19, 25, 0.62);
+}
+
+.detail-warning {
+  margin: 18px 0 0;
+}
+
+.detail-warning strong {
+  color: #ffe2b5;
 }
 
 @media (max-width: 540px) {

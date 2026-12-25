@@ -44,7 +44,7 @@ ALLOWED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
 ORDERED_KEYS = [
     "id", "name", "developer", "packageName", "versionName", "versionCode",
     "category", "description", "releaseNotes", "iconUrl", "screenshots",
-    "apkUrl", "apkSize", "apkSha256", "signerSha256", "minSdk",
+    "apkUrl", "apkSize", "apkSha256", "signerSha256", "signatureStatus", "minSdk",
     "publishedAt", "updatedAt", "featured",
 ]
 
@@ -139,19 +139,18 @@ def parse_badging(apk: Path) -> dict:
     }
 
 
-def parse_signer(apk: Path) -> str:
-    """Verify the APK signature and return the signer certificate SHA-256."""
+def parse_signer(apk: Path) -> tuple[str | None, str | None]:
+    """Verify the APK signature. Returns (certificate SHA-256 or None, error detail or None)."""
     apksigner = shutil.which("apksigner")
     if not apksigner:
         raise PublishError("apksigner was not found on PATH. Install Android build-tools first.")
     result = subprocess.run([apksigner, "verify", "--print-certs", str(apk)], capture_output=True, text=True)
     if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
-        raise PublishError(f"APK signature check failed:\n{detail[:700]}")
+        return None, (result.stderr or result.stdout).strip()[:700] or "apksigner verify failed"
     match = re.search(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", result.stdout)
     if not match:
-        raise PublishError("apksigner did not report a SHA-256 signer certificate.")
-    return match.group(1).lower()
+        return None, "apksigner did not report a SHA-256 signer certificate."
+    return match.group(1).lower(), None
 
 
 def read_catalog() -> dict:
@@ -198,7 +197,9 @@ def gh_binary() -> str:
     return gh
 
 
-def upload_release(apk: Path, repo: str, tag: str, asset_name: str, name: str, version: str, notes: str) -> None:
+def upload_release(
+    apk: Path, repo: str, tag: str, asset_name: str, name: str, version: str, notes: str, *, title: str | None = None
+) -> None:
     gh = gh_binary()
     view = subprocess.run([gh, "release", "view", tag, "--repo", repo], capture_output=True, text=True)
     with tempfile.TemporaryDirectory(prefix="darkbyte-release-") as tmp:
@@ -216,7 +217,7 @@ def upload_release(apk: Path, repo: str, tag: str, asset_name: str, name: str, v
             run([
                 gh, "release", "create", tag, str(staged),
                 "--repo", repo,
-                "--title", f"{name} v{version}",
+                "--title", title or f"{name} v{version}",
                 "--notes", notes or f"Version {version}",
             ])
 
@@ -268,6 +269,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tag", help="Release tag (default: <package>-v<versionName>).")
     parser.add_argument("--asset-name", help="APK filename inside the release (default: <Name>-<versionName>.apk).")
     parser.add_argument("--allow-signer-change", action="store_true", help="Allow updating an app whose signer certificate changed.")
+    parser.add_argument("--allow-unsigned", action="store_true", help="Publish an APK whose signature does not verify (flagged as unsigned on the site).")
     parser.add_argument("--allow-downgrade", action="store_true", help="Allow publishing a lower versionCode than the catalog has.")
     parser.add_argument("--dry-run", action="store_true", help="Parse and print the planned entry without uploading or writing anything.")
     parser.add_argument("--no-push", action="store_true", help="Commit the catalog locally but skip git push.")
@@ -294,7 +296,15 @@ def main(argv: list[str] | None = None) -> int:
     package = parsed["package"]
     version_code = parsed["versionCode"]
     version_name = parsed["versionName"]
-    signer = parse_signer(apk)
+    signer, signer_error = parse_signer(apk)
+    if signer is None and not args.allow_unsigned:
+        raise PublishError(
+            "APK signature check failed:\n"
+            + (signer_error or "unknown error")
+            + "\nFix the signing, or pass --allow-unsigned to publish it anyway (the site will flag it as unsigned)."
+        )
+    if signer is None:
+        print("warning: APK signature did not verify; publishing as unsigned.", file=sys.stderr)
 
     apps = catalog["apps"]
     existing_index = next((i for i, app in enumerate(apps) if app.get("packageName") == package), None)
@@ -338,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
                 "Android won't install it over the current build; bump versionCode or pass --allow-downgrade."
             )
         old_signer = (existing.get("signerSha256") or "").lower()
-        if old_signer and old_signer != signer and not args.allow_signer_change:
+        if old_signer and signer and old_signer != signer and not args.allow_signer_change:
             raise PublishError(
                 "Signer certificate changed. Android rejects updates signed with a different key. "
                 "Rebuild with the same keystore, or pass --allow-signer-change if the change is intentional."
@@ -392,7 +402,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---- Release metadata ----
     tag = sanitize_tag(args.tag or f"{package}-v{version_name or version_code}")
-    default_asset = f"{name}-{version_name or version_code}.apk"
+    asset_base = sanitize_filename(name, slugify(name))
+    default_asset = f"{asset_base}-{version_name or version_code}.apk"
     asset_name = sanitize_filename(args.asset_name or default_asset, default_asset)
     if not asset_name.lower().endswith(".apk"):
         asset_name += ".apk"
@@ -419,11 +430,16 @@ def main(argv: list[str] | None = None) -> int:
         ("developer", developer),
         ("versionName", version_name),
         ("iconUrl", icon_url),
-        ("signerSha256", signer),
         ("minSdk", parsed["minSdk"]),
     ):
         if value not in (None, ""):
             entry[key] = value
+    if signer:
+        entry["signerSha256"] = signer
+        entry.pop("signatureStatus", None)
+    else:
+        entry.pop("signerSha256", None)
+        entry["signatureStatus"] = "unsigned"
     if screenshots:
         entry["screenshots"] = screenshots
     else:
@@ -437,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  app        : {name} ({app_id})")
         print(f"  package    : {package}")
         print(f"  version    : {version_name or version_code} (code {version_code})")
-        print(f"  signer     : {signer}")
+        print(f"  signer     : {signer or 'UNSIGNED (signature did not verify)'}")
         print(f"  release    : {args.repo} @ {tag} → {asset_name}")
         print(f"  action     : {'add new app' if is_new else 'update existing app'}")
         if icon_dest:

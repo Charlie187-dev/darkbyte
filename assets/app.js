@@ -8,6 +8,10 @@
   const CACHE_KEY = 'darkbyte.catalog.v1';
 
   const ANDROID_VERSIONS = {
+    17: 'Android 4.2',
+    18: 'Android 4.3',
+    19: 'Android 4.4',
+    20: 'Android 4.4W',
     21: 'Android 5.0',
     22: 'Android 5.1',
     23: 'Android 6.0',
@@ -43,6 +47,7 @@
     detailScroll: $('detail-scroll'),
     detailClose: $('detail-close'),
     detailDownload: $('detail-download'),
+    detailKind: $('detail-kind'),
     detailSize: $('detail-size'),
     guideDialog: $('guide-dialog'),
     openGuide: $('open-guide'),
@@ -119,6 +124,43 @@
     if (!Number.isFinite(api) || api <= 0) return '';
     const name = ANDROID_VERSIONS[api];
     return name ? `${name.replace('Android ', '')}+` : `API ${api}+`;
+  }
+
+  function isFileEntry(app) {
+    return text(app.kind).toLowerCase() === 'file' || (!text(app.apkUrl) && !!text(app.fileUrl));
+  }
+
+  function isUnsigned(app) {
+    return text(app.signatureStatus).toLowerCase() === 'unsigned';
+  }
+
+  function downloadUrlOf(app) {
+    return safeUrl(isFileEntry(app) ? app.fileUrl : app.apkUrl);
+  }
+
+  function sizeOf(app) {
+    return isFileEntry(app) ? app.fileSize : app.apkSize;
+  }
+
+  function checksumOf(app) {
+    return text(isFileEntry(app) ? app.fileSha256 : app.apkSha256);
+  }
+
+  function versionOf(app) {
+    if (text(app.versionName)) return `v${text(app.versionName)}`;
+    if (app.versionCode != null && text(app.versionCode) !== '') return `#${text(app.versionCode)}`;
+    return '';
+  }
+
+  function fileExtOf(app) {
+    const file = text(app.fileName) || text(app.fileUrl).split('/').pop() || '';
+    const match = file.match(/\.([A-Za-z0-9]+)$/);
+    return match ? match[1].toUpperCase() : 'FILE';
+  }
+
+  function subLineOf(app) {
+    if (isFileEntry(app)) return text(app.developer) || text(app.fileName) || 'Downloadable file';
+    return text(app.developer) || text(app.packageName) || 'Android app';
   }
 
   function iconHtml(app, extraClass = '') {
@@ -215,7 +257,7 @@
 
   function renderHeroMeta() {
     const pills = [];
-    pills.push(`<span class="hero-pill"><strong>${apps.length}</strong> app${apps.length === 1 ? '' : 's'}</span>`);
+    pills.push(`<span class="hero-pill"><strong>${apps.length}</strong> item${apps.length === 1 ? '' : 's'}</span>`);
     const updated = formatDate(catalog.updatedAt);
     if (updated) pills.push(`<span class="hero-pill">Updated ${esc(updated)}</span>`);
     pills.push('<span class="hero-pill">No account needed</span>');
@@ -271,7 +313,7 @@
   function matchesQuery(app) {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return true;
-    const haystack = [app.name, app.packageName, app.developer, app.category, app.description]
+    const haystack = [app.name, app.packageName, app.developer, app.category, app.description, app.fileName, app.releaseNotes]
       .map(text)
       .join(' ')
       .toLowerCase();
@@ -286,16 +328,20 @@
   }
 
   function cardHtml(app) {
-    const meta = [app.versionName ? `v${text(app.versionName)}` : '', formatBytes(app.apkSize)].filter(Boolean);
+    const fileEntry = isFileEntry(app);
+    const meta = fileEntry
+      ? [fileExtOf(app), formatBytes(sizeOf(app))]
+      : [versionOf(app), formatBytes(sizeOf(app))];
     return `
       <a class="app-card" href="#app/${encodeURIComponent(app.id)}">
         ${iconHtml(app)}
         <span class="app-card-body">
           <span class="app-name">${esc(app.name)}</span>
-          <span class="app-sub">${esc(text(app.developer) || text(app.packageName) || 'Android app')}</span>
+          <span class="app-sub">${esc(subLineOf(app))}</span>
           <span class="app-meta">
             ${app.category ? `<span class="tag">${esc(text(app.category))}</span>` : ''}
-            ${meta.length ? `<span>${esc(meta.join(' · '))}</span>` : ''}
+            ${isUnsigned(app) ? '<span class="tag tag-warn">Unsigned</span>' : ''}
+            ${meta.filter(Boolean).length ? `<span>${esc(meta.filter(Boolean).join(' · '))}</span>` : ''}
           </span>
         </span>
         <svg class="icon app-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -309,7 +355,7 @@
       el.featured.innerHTML = '';
       return;
     }
-    const meta = [app.versionName ? `v${text(app.versionName)}` : '', formatBytes(app.apkSize), text(app.category)]
+    const meta = [isFileEntry(app) ? fileExtOf(app) : versionOf(app), formatBytes(sizeOf(app)), text(app.category)]
       .filter(Boolean)
       .join(' · ');
     el.featured.innerHTML = `
@@ -332,7 +378,7 @@
       <div class="empty-state">
         <img src="assets/logo.svg" alt="" width="56" height="56">
         <h3>Nothing on the shelf yet.</h3>
-        <p>Fresh APKs will appear here as soon as they’re published. Check back soon.</p>
+        <p>Fresh APKs and files will appear here as soon as they’re published. Check back soon.</p>
       </div>`;
   }
 
@@ -358,7 +404,7 @@
     const results = filteredApps();
     const active = category !== 'All' || query.trim().length > 0;
     el.appCount.hidden = false;
-    el.appCount.textContent = active ? `${results.length} of ${apps.length}` : `${apps.length} app${apps.length === 1 ? '' : 's'}`;
+    el.appCount.textContent = active ? `${results.length} of ${apps.length}` : `${apps.length} item${apps.length === 1 ? '' : 's'}`;
     el.appsRoot.innerHTML = results.length
       ? `<div class="app-grid">${results.map(cardHtml).join('')}</div>`
       : noMatchesHtml();
@@ -381,11 +427,8 @@
   }
 
   function detailHtml(app) {
-    const version = text(app.versionName)
-      ? `v${text(app.versionName)}`
-      : app.versionCode != null
-        ? `#${text(app.versionCode)}`
-        : '';
+    const fileEntry = isFileEntry(app);
+    const version = versionOf(app);
     const shots = (Array.isArray(app.screenshots) ? app.screenshots : [])
       .map((shot) => safeUrl(shot))
       .filter(Boolean);
@@ -393,9 +436,44 @@
     const tags = [
       app.category ? `<span class="tag">${esc(text(app.category))}</span>` : '',
       app.featured === true ? '<span class="tag">Featured</span>' : '',
+      isUnsigned(app) ? '<span class="tag tag-warn">Unsigned</span>' : '',
     ].join('');
     const releaseNotes = text(app.releaseNotes);
-    const sha = text(app.apkSha256);
+    const sha = checksumOf(app);
+    const subPath = fileEntry ? text(app.fileName) : text(app.packageName);
+    const metaBlocks = fileEntry
+      ? [
+          metaItem('Type', `${fileExtOf(app)} file`),
+          metaItem('Size', formatBytes(sizeOf(app))),
+          metaItem('Updated', formatDate(app.updatedAt || app.publishedAt)),
+        ].join('')
+      : [
+          metaItem('Version', version),
+          metaItem('Size', formatBytes(sizeOf(app))),
+          metaItem('Android', androidShort(app.minSdk)),
+          metaItem('Updated', formatDate(app.updatedAt || app.publishedAt)),
+        ].join('');
+    const notesHeading = fileEntry ? 'Release notes' : `What’s new${app.versionName ? ` in ${esc(text(app.versionName))}` : ''}`;
+    const howToBlock = fileEntry
+      ? `
+      <section class="detail-section">
+        <h3>How to use this file</h3>
+        <ol class="mini-steps">
+          <li><span>Tap <strong>Download file</strong> and save it to your device’s Downloads folder.</span></li>
+          <li><span>Open it with the app or tool that expects this file — it is <strong>not an installable APK</strong>.</span></li>
+          <li><span>Keep the original filename if the tool needs an exact name, and check the SHA-256 below.</span></li>
+        </ol>
+      </section>`
+      : `
+      <section class="detail-section">
+        <h3>How to install</h3>
+        <ol class="mini-steps">
+          <li><span>Tap <strong>Download APK</strong>. If you’re in an in-app browser, open this page in Chrome first.</span></li>
+          <li><span>Open the downloaded file from your notifications or <strong>Files → Downloads</strong>.</span></li>
+          <li><span>If Android asks, allow installs from your browser, then tap <strong>Install</strong>.</span></li>
+          <li><span>Updating? Install the new APK over the old one — same signing key keeps your data.</span></li>
+        </ol>
+      </section>`;
 
     return `
       <header class="detail-head">
@@ -404,25 +482,27 @@
           <div class="detail-tags">${tags}</div>
           <h2 id="detail-name">${esc(app.name)}</h2>
           ${text(app.developer) ? `<p class="detail-dev">${esc(text(app.developer))}</p>` : ''}
-          ${app.packageName ? `<p class="detail-pkg">${esc(app.packageName)}</p>` : ''}
+          ${subPath ? `<p class="detail-pkg">${esc(subPath)}</p>` : ''}
         </div>
       </header>
 
+      ${isUnsigned(app) ? `
+      <div class="banner detail-warning" role="note">
+        <strong>Unsigned APK.</strong> Its signature did not verify, so Android may refuse to install it. It is shared as-is — download and use at your own risk.
+      </div>` : ''}
+
       <div class="detail-meta">
-        ${metaItem('Version', version)}
-        ${metaItem('Size', formatBytes(app.apkSize))}
-        ${metaItem('Android', androidShort(app.minSdk))}
-        ${metaItem('Updated', formatDate(app.updatedAt || app.publishedAt))}
+        ${metaBlocks}
       </div>
 
       <section class="detail-section">
-        <h3>About this app</h3>
+        <h3>${fileEntry ? 'About this file' : 'About this app'}</h3>
         <p class="detail-desc">${esc(text(app.description) || 'No description provided.')}</p>
       </section>
 
       ${releaseNotes ? `
       <section class="detail-section">
-        <h3>What’s new${app.versionName ? ` in ${esc(text(app.versionName))}` : ''}</h3>
+        <h3>${notesHeading}</h3>
         <p class="detail-desc">${esc(releaseNotes)}</p>
       </section>` : ''}
 
@@ -434,15 +514,7 @@
         </div>
       </section>` : ''}
 
-      <section class="detail-section">
-        <h3>How to install</h3>
-        <ol class="mini-steps">
-          <li><span>Tap <strong>Download APK</strong>. If you’re in an in-app browser, open this page in Chrome first.</span></li>
-          <li><span>Open the downloaded file from your notifications or <strong>Files → Downloads</strong>.</span></li>
-          <li><span>If Android asks, allow installs from your browser, then tap <strong>Install</strong>.</span></li>
-          <li><span>Updating? Install the new APK over the old one — same signing key keeps your data.</span></li>
-        </ol>
-      </section>
+      ${howToBlock}
 
       ${sha ? `
       <section class="detail-section">
@@ -468,16 +540,20 @@
   }
 
   function renderDetail(app) {
+    const fileEntry = isFileEntry(app);
     currentAppId = app.id;
     el.detailScroll.innerHTML = detailHtml(app);
-    el.detailSize.textContent = formatBytes(app.apkSize) || 'APK file';
+    el.detailSize.textContent = formatBytes(sizeOf(app)) || (fileEntry ? 'File' : 'APK file');
+    if (el.detailKind) el.detailKind.textContent = fileEntry ? 'FILE' : 'APK';
 
-    const url = safeUrl(app.apkUrl);
+    const defaultLabel = fileEntry ? 'Download file' : 'Download APK';
+    el.detailDownload.dataset.label = defaultLabel;
+    const url = downloadUrlOf(app);
     if (url) {
       el.detailDownload.href = url;
       el.detailDownload.removeAttribute('aria-disabled');
       el.detailDownload.removeAttribute('tabindex');
-      el.detailDownload.querySelector('span').textContent = 'Download APK';
+      el.detailDownload.querySelector('span').textContent = defaultLabel;
     } else {
       el.detailDownload.removeAttribute('href');
       el.detailDownload.setAttribute('aria-disabled', 'true');
@@ -631,7 +707,9 @@
       label.textContent = 'Starting download…';
       clearTimeout(downloadResetTimer);
       downloadResetTimer = setTimeout(() => {
-        if (el.detailDownload.getAttribute('aria-disabled') !== 'true') label.textContent = 'Download APK';
+        if (el.detailDownload.getAttribute('aria-disabled') !== 'true') {
+          label.textContent = el.detailDownload.dataset.label || 'Download APK';
+        }
       }, 2200);
     });
 

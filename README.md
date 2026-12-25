@@ -1,16 +1,16 @@
 # DarkByte — APK Store
 
-A static, mobile-first APK storefront that runs entirely on GitHub Pages. No server, no build step, no accounts: the site reads `catalog.json`, and every APK download points at a GitHub Release asset.
+A static, mobile-first APK and file storefront that runs entirely on GitHub Pages. No server, no build step, no accounts: the site reads `catalog.json`, and every download points at a GitHub Release asset.
 
 - **Store URL (after Pages is enabled):** `https://charlie187-dev.github.io/darkbyte/`
 - **Repo:** `Charlie187-dev/darkbyte` (public)
-- **Publish flow:** GitHub Release + `catalog.json` update, handled by `scripts/publish.py`
+- **Publish flow:** GitHub Release + `catalog.json` update, handled by `scripts/publish.py` (APKs) and `scripts/publish_extra.py` (other files)
 
 ## How it works
 
-1. You build and sign an APK.
-2. `scripts/publish.py` reads its metadata with `aapt2`, verifies its signature, uploads it to a GitHub Release, rewrites `catalog.json`, and commits + pushes.
-3. GitHub Pages redeploys. The store lists the app; anyone with the link can view it and download the APK.
+1. You build and sign an APK (or grab any other file you want to share).
+2. `scripts/publish.py` reads the APK metadata with `aapt2`, verifies its signature, uploads it to a GitHub Release, rewrites `catalog.json`, and commits + pushes. `scripts/publish_extra.py` does the same for non-APK files.
+3. GitHub Pages redeploys. The store lists the item; anyone with the link can view it and download the file.
 4. Android's browser handles the download and shows the install prompt — web pages cannot silently install APKs.
 
 ## Files
@@ -21,8 +21,9 @@ A static, mobile-first APK storefront that runs entirely on GitHub Pages. No ser
 | `assets/style.css` | All styling (self-contained, no external fonts) |
 | `assets/app.js` | Catalog fetch/cache, search, filters, hash routing, details, copy checksum |
 | `assets/logo.svg` | Store logo / favicon |
-| `catalog.json` | The live catalog the site reads |
+| `catalog.json` | The live catalog the site reads (APK entries and `kind: "file"` entries) |
 | `scripts/publish.py` | APK publisher (release upload + catalog update + git commit) |
+| `scripts/publish_extra.py` | Publisher for non-APK files (`.sh`, `.zip`, docs, etc.) |
 | `icons/`, `screenshots/` | Images copied here by the publisher |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
@@ -70,11 +71,24 @@ Guardrails:
 
 - Refuses a lower `versionCode` than what's in the catalog (`--allow-downgrade` to override).
 - Refuses an update signed by a different certificate (`--allow-signer-change` to override). Android itself rejects such updates anyway.
+- Refuses an APK whose signature does not verify. If you really want to share it as-is, pass `--allow-unsigned`; the catalog gets `"signatureStatus": "unsigned"` and the site shows an **Unsigned** warning.
 - `--dry-run` prints the exact catalog entry and release URL without touching anything.
 - `--no-push` commits locally without pushing.
 - Use `--no-featured` to remove the featured spotlight from an app.
 
 **Remember:** every release needs the same keystore as before. Back up your keystores. If the APK's launcher icon is an adaptive XML icon (`mipmap-anydpi-v26/...xml`), the script skips extracting it and the site shows a monogram instead — pass `--icon` to supply a PNG.
+
+## Publish a non-APK file
+
+```sh
+python3 scripts/publish_extra.py /path/to/tool.sh \
+  --name "Tool 1.0" \
+  --category Files \
+  --description "What this file is." \
+  --release-notes "First upload."   # optional
+```
+
+It uploads the file with its original filename to a release tagged `<id>-file`, then adds a `kind: "file"` entry to `catalog.json` (`fileName`, `fileUrl`, `fileSize`, `fileSha256` instead of APK fields). The storefront gives it a **FILE** detail view with a "Download file" button and explains that it is not an installable APK. Supports `--icon`, `--featured`/`--no-featured`, `--dry-run`, `--no-push`, and `--id` the same way as the APK publisher. Re-running it on a file with the same filename updates the existing entry.
 
 ## Manual publish (alternative)
 
@@ -119,7 +133,9 @@ Guardrails:
 - Only `id` and `name` are strictly required by the site; everything else is optional and degrades gracefully.
 - `iconUrl` and `screenshots` accept repository-relative paths or `https://` URLs.
 - `apkUrl` must be `https://` (GitHub Release asset links work).
+- `"signatureStatus": "unsigned"` makes the site warn that Android may refuse to install the APK.
 - Set `featured: true` on one app to show the spotlight card above the grid.
+- Non-APK entries use `kind: "file"` plus `fileName`, `fileUrl`, `fileSize`, and `fileSha256` (no package/version/minSdk needed; `scripts/publish_extra.py` writes these automatically).
 
 ## First-time GitHub setup
 
